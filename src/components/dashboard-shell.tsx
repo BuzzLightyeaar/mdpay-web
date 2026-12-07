@@ -9,6 +9,7 @@ import {
   FileText,
   Home,
   LogOut,
+  KeyRound,
   Menu,
   MoveLeft,
   PlusCircle,
@@ -29,6 +30,7 @@ const items = [
     label: "Гүйлгээний түүх",
     icon: CreditCard,
   },
+  { href: "/dashboard/merchant", label: "Merchant API", icon: KeyRound },
 ];
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname(),

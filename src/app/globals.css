@@ -3570,3 +3570,202 @@ button:disabled {
   align-items: flex-end;
   gap: 6px;
 }
+.vs-window {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e1e1e;
+  border: 1px solid #2d2d30;
+  box-shadow: 0 6px 20px rgba(15, 20, 58, 0.12);
+}
+.vs-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #252526;
+  border-bottom: 1px solid #1a1a1a;
+}
+.vs-dots {
+  display: flex;
+  gap: 6px;
+}
+.vs-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+.vs-file {
+  flex: 1;
+  color: #9d9d9d;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.vs-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #3c3c3c;
+  border-radius: 6px;
+  background: #2d2d30;
+  color: #d4d4d4;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.vs-copy:hover {
+  background: #37373d;
+}
+.vs-pre {
+  margin: 0;
+  padding: 14px 0;
+  overflow-x: auto;
+  background: #1e1e1e;
+  font-family: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #d4d4d4;
+}
+.vs-line {
+  display: flex;
+  min-width: max-content;
+}
+.vs-ln {
+  flex: 0 0 44px;
+  text-align: right;
+  padding-right: 16px;
+  color: #6e7681;
+  user-select: none;
+}
+.vs-line code {
+  white-space: pre;
+  font-family: inherit;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.vs-kw {
+  color: #c586c0;
+}
+.vs-st {
+  color: #ce9178;
+}
+.vs-pr {
+  color: #9cdcfe;
+}
+.vs-nu {
+  color: #b5cea8;
+}
+.vs-cm {
+  color: #6a9955;
+}
+.vs-fl {
+  color: #4fc1ff;
+}
+.vs-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #e3e6f0;
+}
+.vs-tabs button {
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: #8a90a6;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.vs-tabs button.active {
+  color: #4357ff;
+  border-bottom-color: #4357ff;
+}
+.vs-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+}
+.vs-step p {
+  margin: 4px 0 0;
+}
+.vs-num {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eef0ff;
+  color: #4357ff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vs-method {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e6f4ea;
+  color: #1e7a3a;
+  font-size: 12px;
+  font-weight: 700;
+}
+.vs-method.get {
+  background: #e8f0ff;
+  color: #1d4ed8;
+}
+.vs-note {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+.vs-note code,
+.vs-step code {
+  background: #f1f2f8;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.vs-keybox {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.vs-keylabel {
+  display: block;
+  color: #9d9d9d;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.vs-keyrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vs-keyrow code {
+  flex: 1;
+  min-width: 220px;
+  color: #ce9178;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+.vs-keyrow button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #3c3c3c;
+  border-radius: 6px;
+  background: #2d2d30;
+  color: #d4d4d4;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.vs-keyrow button:hover {
+  background: #37373d;
+}

@@ -24,6 +24,7 @@ model users {
   qr_codes          qr_codes[]     @relation("qr_issuer")
   paid_qr_codes     qr_codes[]     @relation("qr_payer")
   received_qr_codes qr_codes[]     @relation("qr_receiver")
+  merchant_keys     merchant_keys?
   transactions      transactions[]
 }
 
@@ -57,11 +58,13 @@ model qr_codes {
   paid_at        DateTime? @db.Timestamp(6)
   payer_id       Int?
   receiver_id    Int?
+  reference      String?   @db.VarChar(100)
 
   users    users?    @relation("qr_issuer", fields: [account_id], references: [account_id], onDelete: NoAction, onUpdate: NoAction)
   payer    users?    @relation("qr_payer", fields: [payer_id], references: [account_id], onDelete: NoAction, onUpdate: NoAction)
   receiver users?    @relation("qr_receiver", fields: [receiver_id], references: [account_id], onDelete: NoAction, onUpdate: NoAction)
   accounts accounts? @relation(fields: [account_number], references: [account_number], onDelete: NoAction, onUpdate: NoAction)
+  
 }
 
 model transactions {
@@ -81,4 +84,16 @@ model transactions {
 
   accounts_transactions_default_account_idToaccounts   accounts? @relation("transactions_default_account_idToaccounts", fields: [default_account_id], references: [account_number], onDelete: NoAction, onUpdate: NoAction, map: "transactions_default_account_number_fkey")
   accounts_transactions_secondary_account_idToaccounts accounts? @relation("transactions_secondary_account_idToaccounts", fields: [secondary_account_id], references: [account_number], onDelete: NoAction, onUpdate: NoAction, map: "transactions_secondary_account_number_fkey")
+} 
+
+model merchant_keys {
+  id           Int       @id @default(autoincrement())
+  account_id   Int       @unique
+  key_hash     String    @unique @db.VarChar(64)
+  key_prefix   String    @db.VarChar(16)
+  created_at   DateTime? @default(now()) @db.Timestamp(6)
+  last_used_at DateTime? @db.Timestamp(6)
+  key_enc      String?
+
+  users users @relation(fields: [account_id], references: [account_id], onDelete: Cascade)
 }

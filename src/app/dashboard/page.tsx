@@ -13,6 +13,7 @@ import {
   Receipt,
   RefreshCw,
   TrendingUp,
+  KeyRound,
   Wallet,
 } from "lucide-react";
 import { api, fmtMoney, type Summary } from "@/lib/types";
@@ -147,6 +148,16 @@ export default function DashboardHome() {
             <span>
               <b>Гүйлгээ шалгах</b>
               <small>Дансны хөдөлгөөнөө хянах</small>
+            </span>
+            <ArrowUpRight className="quick-arrow" size={20} />
+          </Link>
+          <Link href="/dashboard/merchant" className="quick-action">
+            <span className="quick-icon quick-violet">
+              <KeyRound size={25} />
+            </span>
+            <span>
+              <b>Merchant API</b>
+              <small>Өөр вэб дээр QR төлбөр авах key</small>
             </span>
             <ArrowUpRight className="quick-arrow" size={20} />
           </Link>
