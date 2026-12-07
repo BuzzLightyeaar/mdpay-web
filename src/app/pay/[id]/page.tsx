@@ -72,13 +72,14 @@ export default function PaymentPage() {
 
   const loginHref = `/login?next=${encodeURIComponent(`/pay/${id}`)}`;
   const needsLogin = !invoice && loadError === "Нэвтэрнэ үү";
-  const isOwn = invoice?.direction === "RECEIVABLE" && logged;
+  const isOwn = logged && !!invoice?.isOwn;
+
   const blocked =
     !!invoice &&
     (invoice.isExpired ||
       invoice.status === "CANCELLED" ||
       invoice.status === "PAID");
-
+  console.log(JSON.stringify(invoice, null, 2));
   return (
     <div className="payment-page">
       <header className="payment-header">

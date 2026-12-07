@@ -25,6 +25,7 @@ export const serializeInvoice = (
 ) => {
   const status = item.status ?? "PENDING";
   const expires = item.expires_at ?? item.created_at ?? new Date();
+  const isOwn = viewerId !== undefined && item.account_id === viewerId;
   return {
     id: item.qr_id.toString(),
     amount: whole(item.amount),
@@ -36,11 +37,8 @@ export const serializeInvoice = (
     issuerName: personName(item.users),
     receiverName: personName(item.receiver),
     isDirected: item.receiver_id !== null,
-    direction:
-      viewerId !== undefined && item.receiver_id === viewerId
-        ? "PAYABLE"
-        : "RECEIVABLE",
-    qrText: item.qr_text ?? "",
+    isOwn,
+    direction: isOwn ? "RECEIVABLE" : "PAYABLE",
     isExpired:
       status === "PENDING" &&
       !!item.expires_at &&

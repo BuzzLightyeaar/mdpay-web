@@ -29,6 +29,7 @@ export type Invoice = {
   receiverName?: string;
   isDirected?: boolean;
   qrText?: string;
+  isOwn?: boolean;
 };
 export type Summary = {
   user: User;
